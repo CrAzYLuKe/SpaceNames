@@ -1,13 +1,17 @@
 import Cocoa
 
 /// One Space as macOS orders it on a display (same order as the Mission Control bar).
-struct Space {
+struct Space: Equatable {
   /// Stable identifier used to store the custom name.
   let key: String
   /// The "Desktop N" number macOS shows; nil for full-screen app spaces.
   let desktopNumber: Int?
 
-  var defaultTitle: String { desktopNumber.map { "Desktop \($0)" } ?? "Full-screen app" }
+  /// Matches the caption Mission Control shows ("Desktop N", "Schreibtisch N" in German).
+  var defaultTitle: String { desktopNumber.map { "\(Self.desktopWord) \($0)" } ?? "Full-screen app" }
+
+  private static let desktopWord =
+    Locale.preferredLanguages.first?.hasPrefix("de") == true ? "Schreibtisch" : "Desktop"
 }
 
 struct DisplaySpaces {
